@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+:root {
+  --bg-dark: #0c0f1a; --bg-panel: #141829; --bg-card: #1b2038;
+  --bg-hover: #232848; --bg-input: #1e2340;
+  --purple: #7c3aed; --cyan: #06b6d4; --pink: #ec4899;
+  --green: #10b981; --amber: #f59e0b; --red: #ef4444;
+  --grad-1: linear-gradient(135deg,#7c3aed,#06b6d4);
+  --grad-2: linear-gradient(135deg,#ec4899,#7c3aed);
+  --grad-3: linear-gradient(135deg,#10b981,#06b6d4);
+  --text: #f1f5f9; --text-2: #94a3b8; --text-3: #64748b;
+  --border: rgba(124,58,237,0.12); --radius: 14px; --radius-sm: 8px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:var(--bg-dark);color:var(--text);overflow-x:hidden}
+h1,h2,h3,h4,h5,h6{font-family:'Outfit',sans-serif;font-weight:700}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg-dark)}
+::-webkit-scrollbar-thumb{background:var(--purple);border-radius:3px}

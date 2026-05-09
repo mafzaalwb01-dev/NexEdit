@@ -1,0 +1,138 @@
+You are a senior frontend + full-stack web developer and AI product architect.
+
+Build a fully functional, original web application inspired by design platforms like Canva, but DO NOT copy UI, branding, or proprietary features. The design, layout, naming, and UX must be unique and modern.
+
+### 🎯 Goal:
+
+Create a complete browser-based creative studio that allows users to design graphics, edit videos, generate AI images/videos, apply cartoon effects, and generate voice/audio from text prompts.
+
+---
+
+### 🧩 Core Features:
+
+#### 1. 🎨 Design Editor (Canvas System)
+
+* Drag-and-drop canvas
+* Add text, shapes, images
+* Resize, rotate, layer management
+* Custom fonts and colors
+* Export as PNG, JPG, PDF
+
+#### 2. 🎬 Video Editor
+
+* Timeline-based editor
+* Add clips, images, text overlays
+* Trim, split, transitions
+* Add background music
+* Export as MP4
+
+#### 3. 🤖 AI Image Generator
+
+* Input: text prompt
+* Output: generated image
+* Style options: realistic, cartoon, anime, 3D
+* Regenerate / variations
+
+#### 4. 🎥 AI Video Generator
+
+* Input: text or image prompt
+* Output: short video clips
+* Scene generation + animation
+
+#### 5. 🧑‍🎨 Cartoon / Stylization Tool
+
+* Upload image
+* Convert to cartoon, sketch, anime styles
+
+#### 6. 🎙️ Voice Lab (Text-to-Speech)
+
+* Input: text prompt
+* Output: generated voice/audio
+* Multiple voices (male/female/AI tones)
+* Download audio file
+
+#### 7. 🧠 Prompt Studio
+
+* User enters prompt → chooses:
+
+  * Image / Video / Voice
+* Smart suggestions for prompts
+* Prompt history
+
+#### 8. 👤 User System
+
+* Authentication (login/signup)
+* Save projects
+* Dashboard with recent designs
+
+---
+
+### 🎨 UI/UX Requirements:
+
+* Fully responsive (desktop + mobile)
+* Unique modern design (NOT Canva copy)
+* Sidebar navigation (Design, Video, AI Tools, Voice Lab)
+* Top toolbar + canvas workspace
+* Smooth animations (use Framer Motion)
+
+---
+
+### ⚙️ Tech Stack:
+
+Frontend:
+
+* React (Next.js preferred)
+* Tailwind CSS
+* Fabric.js or Konva.js (canvas)
+
+Backend:
+
+* Node.js + Express OR Next.js API routes
+
+AI Integrations:
+
+* Image: OpenAI / Stable Diffusion
+* Video: AI video API (placeholder/mock if needed)
+* Voice: Text-to-Speech API
+
+Storage:
+
+* Cloudinary / Firebase
+
+---
+
+### 🔧 Extra Features (Innovation):
+
+* Voice-controlled editing (basic commands)
+* AI auto-design (user types idea → auto layout generated)
+* Template marketplace (user-created templates)
+* Collaboration (share design link)
+* Dark/Light mode
+
+---
+
+### 📦 Output Requirements:
+
+* Clean folder structure
+* Reusable components
+* Comments in code
+* Example API integration (mock if needed)
+* Ready-to-run project setup
+
+---
+
+### 🚫 Restrictions:
+
+* Do NOT copy Canva UI or code
+* Use original layout and naming
+* Avoid copyrighted assets
+
+---
+
+### 💡 Deliver:
+
+* Full frontend + backend code
+* Sample pages (dashboard, editor, AI tools)
+* Working demo logic (even if AI parts are mocked)
+
+End of instructions.

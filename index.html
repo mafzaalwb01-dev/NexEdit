@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelForge – Creative Studio</title>
+  <meta name="description" content="PixelForge Creative Studio - Design graphics, generate AI images, create videos, and produce voice audio all in one browser-based platform.">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="loader-overlay" id="loader">
+  <div class="spinner"></div>
+  <div class="loader-text">Loading PixelForge...</div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Auth Modal -->
+<div class="modal-overlay" id="auth-modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeAuth()"><i class="fas fa-times"></i></button>
+    <h2 id="auth-title">Welcome Back</h2>
+    <p class="subtitle" id="auth-subtitle">Sign in to your studio</p>
+    <form onsubmit="submitAuth(event)">
+      <div class="form-group" id="auth-name-group" style="display:none">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@email.com" required>
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn-submit" id="auth-submit-btn">Sign In</button>
+    </form>
+    <div class="auth-toggle" id="auth-toggle">No account? <a onclick="openAuth('register')">Sign up</a></div>
+  </div>
+</div>
+
+<!-- App Layout -->
+<div class="app-layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-logo" title="PixelForge">P</div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-page="dashboard" title="Dashboard"><i class="fas fa-th-large"></i>Home</button>
+      <button class="nav-btn" data-page="design" title="Design Editor"><i class="fas fa-palette"></i>Design</button>
+      <button class="nav-btn" data-page="video" title="Video Editor"><i class="fas fa-film"></i>Video</button>
+      <button class="nav-btn" data-page="ai" title="AI Images"><i class="fas fa-wand-magic-sparkles"></i>AI Art</button>
+      <button class="nav-btn" data-page="voice" title="Voice Lab"><i class="fas fa-microphone"></i>Voice</button>
+      <button class="nav-btn" data-page="prompt" title="Prompt Studio"><i class="fas fa-brain"></i>Prompt</button>
+      <button class="nav-btn" data-page="about" title="About Me"><i class="fas fa-user-circle"></i>About</button>
+      <button class="nav-btn" data-page="pro" title="Get Canva Pro"><i class="fas fa-crown"></i>Pro</button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-btn" title="Settings"><i class="fas fa-cog"></i>Settings</button>
+    </div>
+  </aside>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <span class="topbar-title" id="topbar-title">Dashboard</span>
+    <div class="topbar-actions">
+      <button class="btn-topbar" onclick="showToast('info','Dark mode active')"><i class="fas fa-moon"></i></button>
+      <button class="btn-topbar" onclick="showToast('info','No new notifications')"><i class="fas fa-bell"></i></button>
+      <button class="btn-topbar primary" onclick="openAuth('login')"><i class="fas fa-plus"></i> New Project</button>
+      <div class="avatar-sm" id="avatar-btn" onclick="openAuth('login')" title="Account">?</div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- ===== DASHBOARD ===== -->
+    <section class="page active" id="page-dashboard">
+      <div class="dashboard">
+        <div class="dash-header">
+          <h1>Welcome to <span style="background:var(--grad-1);-webkit-background-clip:text;-webkit-text-fill-color:transparent">PixelForge</span></h1>
+          <p>Your AI-powered creative studio. What will you create today?</p>
+        </div>
+
+        <div class="dash-grid">
+          <div class="dash-card" onclick="navigateTo('design')">
+            <div class="dash-card-icon purple"><i class="fas fa-palette"></i></div>
+            <h3>Design Editor</h3>
+            <p>Drag-and-drop canvas with shapes, text, images. Export as PNG/JPG.</p>
+          </div>
+          <div class="dash-card" onclick="navigateTo('video')">
+            <div class="dash-card-icon cyan"><i class="fas fa-film"></i></div>
+            <h3>Video Editor</h3>
+            <p>Timeline-based editor with clips, transitions, and music overlay.</p>
+          </div>
+          <div class="dash-card" onclick="navigateTo('ai')">
+            <div class="dash-card-icon pink"><i class="fas fa-wand-magic-sparkles"></i></div>
+            <h3>AI Image Studio</h3>
+            <p>Generate stunning images from text prompts. Multiple styles available.</p>
+          </div>
+          <div class="dash-card" onclick="navigateTo('voice')">
+            <div class="dash-card-icon green"><i class="fas fa-microphone"></i></div>
+            <h3>Voice Lab</h3>
+            <p>Convert text to realistic speech. Multiple voices and tones.</p>
+          </div>
+          <div class="dash-card" onclick="navigateTo('prompt')">
+            <div class="dash-card-icon amber"><i class="fas fa-brain"></i></div>
+            <h3>Prompt Studio</h3>
+            <p>Smart prompt builder with suggestions. Route to any AI tool.</p>
+          </div>
+        </div>
+
+        <div class="recent-section">
+          <h2>Recent Projects</h2>
+          <div class="recent-grid">
+            <div class="recent-item" onclick="navigateTo('design')">
+              <div class="recent-thumb" style="background:linear-gradient(135deg,#7c3aed,#06b6d4)"><i class="fas fa-image"></i></div>
+              <div class="recent-info"><h4>Social Media Banner</h4><span>Edited 2 hours ago</span></div>
+            </div>
+            <div class="recent-item" onclick="navigateTo('ai')">
+              <div class="recent-thumb" style="background:linear-gradient(135deg,#ec4899,#f59e0b)"><i class="fas fa-wand-magic-sparkles"></i></div>
+              <div class="recent-info"><h4>AI Portrait Series</h4><span>Created yesterday</span></div>
+            </div>
+            <div class="recent-item" onclick="navigateTo('video')">
+              <div class="recent-thumb" style="background:linear-gradient(135deg,#10b981,#06b6d4)"><i class="fas fa-film"></i></div>
+              <div class="recent-info"><h4>Product Promo</h4><span>3 days ago</span></div>
+            </div>
+            <div class="recent-item" onclick="navigateTo('voice')">
+              <div class="recent-thumb" style="background:linear-gradient(135deg,#ef4444,#7c3aed)"><i class="fas fa-microphone"></i></div>
+              <div class="recent-info"><h4>Podcast Intro</h4><span>Last week</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DESIGN EDITOR ===== -->
+    <section class="page" id="page-design">
+      <div class="editor-layout">
+        <div class="editor-tools">
+          <div class="tool-section">
+            <h3>Elements</h3>
+            <div class="tool-grid">
+              <div class="tool-item" onclick="addText()"><i class="fas fa-font"></i>Text</div>
+              <div class="tool-item" onclick="addImage()"><i class="fas fa-image"></i>Image</div>
+              <div class="tool-item" onclick="addShape('rect')"><i class="fas fa-square"></i>Rectangle</div>
+              <div class="tool-item" onclick="addShape('circle')"><i class="fas fa-circle"></i>Circle</div>
+              <div class="tool-item" onclick="addShape('triangle')"><i class="fas fa-play fa-rotate-270"></i>Triangle</div>
+              <div class="tool-item" onclick="addShape('star')"><i class="fas fa-star"></i>Star</div>
+            </div>
+          </div>
+          <div class="tool-section">
+            <h3>Actions</h3>
+            <div class="tool-grid">
+              <div class="tool-item" onclick="deleteSelected()"><i class="fas fa-trash"></i>Delete</div>
+              <div class="tool-item" onclick="clearCanvas()"><i class="fas fa-broom"></i>Clear</div>
+              <div class="tool-item" onclick="exportCanvas('png')"><i class="fas fa-download"></i>PNG</div>
+              <div class="tool-item" onclick="exportCanvas('jpeg')"><i class="fas fa-file-image"></i>JPG</div>
+            </div>
+          </div>
+          <div class="tool-section">
+            <h3>Colors</h3>
+            <div class="color-swatches">
+              <div class="swatch" style="background:#7c3aed" onclick="changeColor('#7c3aed')"></div>
+              <div class="swatch" style="background:#06b6d4" onclick="changeColor('#06b6d4')"></div>
+              <div class="swatch" style="background:#ec4899" onclick="changeColor('#ec4899')"></div>
+              <div class="swatch" style="background:#10b981" onclick="changeColor('#10b981')"></div>
+              <div class="swatch" style="background:#f59e0b" onclick="changeColor('#f59e0b')"></div>
+              <div class="swatch" style="background:#ef4444" onclick="changeColor('#ef4444')"></div>
+              <div class="swatch" style="background:#ffffff" onclick="changeColor('#ffffff')"></div>
+              <div class="swatch" style="background:#1a1a2e" onclick="changeColor('#1a1a2e')"></div>
+            </div>
+          </div>
+        </div>
+        <div class="canvas-area">
+          <div class="canvas-wrapper">
+            <canvas id="design-canvas" width="800" height="600"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== VIDEO EDITOR ===== -->
+    <section class="page" id="page-video">
+      <div class="ai-page">
+        <h1><i class="fas fa-film" style="color:var(--cyan);margin-right:10px"></i>Video Editor</h1>
+        <p>Timeline-based video editor with clips, text overlays, and transitions.</p>
+
+        <div class="prompt-box">
+          <div style="display:flex;gap:10px;margin-bottom:16px">
+            <button class="btn-topbar" onclick="addVideoClip()"><i class="fas fa-plus"></i> Add Clip</button>
+            <button class="btn-topbar" onclick="addTextOverlay()"><i class="fas fa-font"></i> Text Overlay</button>
+            <button class="btn-topbar" onclick="showToast('info','Music library open')"><i class="fas fa-music"></i> Music</button>
+            <button class="btn-topbar primary" onclick="exportVideo()"><i class="fas fa-download"></i> Export MP4</button>
+          </div>
+          <!-- Mock Video Preview -->
+          <div style="background:#0a0d16;border-radius:var(--radius-sm);height:340px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border)">
+            <div style="text-align:center;color:var(--text-3)">
+              <i class="fas fa-play-circle" style="font-size:4rem;margin-bottom:12px;display:block;color:var(--cyan)"></i>
+              <p>Drop video files here or click "Add Clip"</p>
+            </div>
+          </div>
+          <!-- Mock Timeline -->
+          <div style="margin-top:16px;background:var(--bg-input);border-radius:var(--radius-sm);padding:12px;border:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+              <button class="btn-topbar" style="height:30px;padding:0 10px;font-size:.75rem"><i class="fas fa-play"></i></button>
+              <button class="btn-topbar" style="height:30px;padding:0 10px;font-size:.75rem"><i class="fas fa-pause"></i></button>
+              <button class="btn-topbar" style="height:30px;padding:0 10px;font-size:.75rem"><i class="fas fa-cut"></i> Split</button>
+              <span style="margin-left:auto;font-size:.8rem;color:var(--text-3)">00:00 / 00:00</span>
+            </div>
+            <div style="display:flex;gap:4px;height:50px">
+              <div style="flex:3;background:rgba(124,58,237,.2);border:1px solid rgba(124,58,237,.4);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--purple)">Clip 1</div>
+              <div style="flex:2;background:rgba(6,182,212,.2);border:1px solid rgba(6,182,212,.4);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--cyan)">Clip 2</div>
+              <div style="flex:1;background:rgba(236,72,153,.2);border:1px solid rgba(236,72,153,.4);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--pink)">Text</div>
+            </div>
+            <div style="height:30px;margin-top:4px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:4px;display:flex;align-items:center;padding:0 10px;font-size:.72rem;color:var(--green)"><i class="fas fa-music" style="margin-right:6px"></i>Background Music Track</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== AI IMAGE STUDIO ===== -->
+    <section class="page" id="page-ai">
+      <div class="ai-page">
+        <h1><i class="fas fa-wand-magic-sparkles" style="color:var(--pink);margin-right:10px"></i>AI Image Studio</h1>
+        <p>Generate stunning images from text prompts using AI.</p>
+
+        <div class="prompt-box">
+          <textarea class="prompt-textarea" id="ai-prompt" placeholder="Describe the image you want to create... (e.g., 'A futuristic city at sunset with neon lights')" rows="3"></textarea>
+          <div class="style-options">
+            <div class="style-chip active" onclick="selectStyle(this)">✨ Realistic</div>
+            <div class="style-chip" onclick="selectStyle(this)">🎨 Cartoon</div>
+            <div class="style-chip" onclick="selectStyle(this)">🌸 Anime</div>
+            <div class="style-chip" onclick="selectStyle(this)">🔮 3D Render</div>
+            <div class="style-chip" onclick="selectStyle(this)">🎭 Abstract</div>
+          </div>
+          <button class="btn-generate" id="btn-gen-img" onclick="generateAIImage()">
+            <i class="fas fa-wand-magic-sparkles"></i> Generate
+          </button>
+        </div>
+
+        <div class="result-grid" id="ai-results"></div>
+      </div>
+    </section>
+
+    <!-- ===== VOICE LAB ===== -->
+    <section class="page" id="page-voice">
+      <div class="ai-page">
+        <h1><i class="fas fa-microphone" style="color:var(--green);margin-right:10px"></i>Voice Lab</h1>
+        <p>Convert any text to realistic speech with multiple voice options.</p>
+
+        <div class="prompt-box">
+          <textarea class="prompt-textarea" id="voice-text" placeholder="Enter the text you want to convert to speech..." rows="3"></textarea>
+          <div class="voice-controls">
+            <div class="voice-card active" data-voice="male-1" onclick="selectVoice('male-1')">
+              <div class="voice-avatar male"><i class="fas fa-user"></i></div>
+              <div><div class="voice-name">Marcus</div><div class="voice-desc">Deep male voice</div></div>
+            </div>
+            <div class="voice-card" data-voice="female-1" onclick="selectVoice('female-1')">
+              <div class="voice-avatar female"><i class="fas fa-user"></i></div>
+              <div><div class="voice-name">Sophia</div><div class="voice-desc">Warm female voice</div></div>
+            </div>
+            <div class="voice-card" data-voice="ai-1" onclick="selectVoice('ai-1')">
+              <div class="voice-avatar ai"><i class="fas fa-robot"></i></div>
+              <div><div class="voice-name">Nova</div><div class="voice-desc">AI synthetic tone</div></div>
+            </div>
+            <div class="voice-card" data-voice="female-2" onclick="selectVoice('female-2')">
+              <div class="voice-avatar female"><i class="fas fa-user"></i></div>
+              <div><div class="voice-name">Emily</div><div class="voice-desc">Soft narrator voice</div></div>
+            </div>
+          </div>
+          <button class="btn-generate" id="btn-gen-voice" onclick="generateVoice()">
+            <i class="fas fa-microphone"></i> Generate Voice
+          </button>
+        </div>
+
+        <div class="audio-player" id="audio-player" style="display:none">
+          <button class="play-btn" id="play-btn" onclick="togglePlay()"><i class="fas fa-play"></i></button>
+          <div class="waveform" id="waveform"></div>
+          <button class="btn-topbar" onclick="showToast('success','Audio downloaded!')"><i class="fas fa-download"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PROMPT STUDIO ===== -->
+    <section class="page" id="page-prompt">
+      <div class="ai-page">
+        <h1><i class="fas fa-brain" style="color:var(--amber);margin-right:10px"></i>Prompt Studio</h1>
+        <p>Write a prompt and route it to any AI tool. Get smart suggestions.</p>
+
+        <div class="prompt-box">
+          <textarea class="prompt-textarea" id="studio-prompt" placeholder="What do you want to create?" rows="3"></textarea>
+          <div class="style-options">
+            <div class="style-chip active" data-target="image" onclick="selectStyle(this)">🖼️ Image</div>
+            <div class="style-chip" data-target="video" onclick="selectStyle(this)">🎬 Video</div>
+            <div class="style-chip" data-target="voice" onclick="selectStyle(this)">🎙️ Voice</div>
+          </div>
+          <button class="btn-generate" onclick="submitPrompt()">
+            <i class="fas fa-paper-plane"></i> Send to Generator
+          </button>
+        </div>
+
+        <div style="margin-top:24px">
+          <h3 style="font-size:1rem;margin-bottom:12px;color:var(--text-2)">💡 Suggestions</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px">
+            <div class="style-chip" onclick="document.getElementById('studio-prompt').value=this.textContent.trim()">A futuristic city at sunset with neon lights</div>
+            <div class="style-chip" onclick="document.getElementById('studio-prompt').value=this.textContent.trim()">Magical forest with glowing mushrooms</div>
+            <div class="style-chip" onclick="document.getElementById('studio-prompt').value=this.textContent.trim()">Cyberpunk samurai in rain</div>
+            <div class="style-chip" onclick="document.getElementById('studio-prompt').value=this.textContent.trim()">Cute robot chef, 3D render</div>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:12px;color:var(--text-2)">📜 History</h3>
+          <div id="prompt-history"><p style="color:var(--text-3);font-size:.88rem">No prompts yet. Try creating something!</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ABOUT ME ===== -->
+    <section class="page" id="page-about">
+      <div class="ai-page">
+        <div class="about-hero">
+          <div class="about-avatar-ring">
+            <div class="about-avatar">
+              <i class="fas fa-user-astronaut"></i>
+            </div>
+          </div>
+          <h1 class="about-name">Hi, I'm <span class="gradient-text">PixelForge Creator</span></h1>
+          <p class="about-tagline">Full Stack Developer · Video Editor · AI Enthusiast</p>
+          <div class="about-social">
+            <a href="#" class="social-link" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="social-link" title="Twitter"><i class="fab fa-x-twitter"></i></a>
+            <a href="#" class="social-link" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="social-link" title="Instagram"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card">
+            <div class="about-card-icon purple"><i class="fas fa-code"></i></div>
+            <h3>Full Stack Development</h3>
+            <p>I build modern, responsive web applications using HTML5, CSS3, JavaScript, React, Node.js, and more. Passionate about clean code and pixel-perfect UI.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon cyan"><i class="fas fa-video"></i></div>
+            <h3>Video Editing</h3>
+            <p>Professional video editing with Adobe Premiere Pro, After Effects, and DaVinci Resolve. Creating gaming montages, tutorials, and promotional content.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon pink"><i class="fas fa-robot"></i></div>
+            <h3>AI & Automation</h3>
+            <p>Exploring the boundaries of AI-powered tools — from image generation to voice synthesis. Building smart solutions that push creative limits.</p>
+          </div>
+          <div class="about-card">
+            <div class="about-card-icon green"><i class="fas fa-gamepad"></i></div>
+            <h3>Gaming & Content</h3>
+            <p>Avid gamer and content creator. I combine my development skills with gaming passion to build platforms, tools, and engaging community experiences.</p>
+          </div>
+        </div>
+
+        <div class="about-stats">
+          <div class="stat-item">
+            <div class="stat-number" data-count="50">50+</div>
+            <div class="stat-label">Projects Completed</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="3">3+</div>
+            <div class="stat-label">Years Experience</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="10">10+</div>
+            <div class="stat-label">Technologies</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" data-count="100">100+</div>
+            <div class="stat-label">Happy Clients</div>
+          </div>
+        </div>
+
+        <div class="about-tech">
+          <h3>Tech Stack</h3>
+          <div class="tech-tags">
+            <span class="tech-tag"><i class="fab fa-html5"></i> HTML5</span>
+            <span class="tech-tag"><i class="fab fa-css3-alt"></i> CSS3</span>
+            <span class="tech-tag"><i class="fab fa-js"></i> JavaScript</span>
+            <span class="tech-tag"><i class="fab fa-react"></i> React</span>
+            <span class="tech-tag"><i class="fab fa-node-js"></i> Node.js</span>
+            <span class="tech-tag"><i class="fab fa-python"></i> Python</span>
+            <span class="tech-tag"><i class="fab fa-git-alt"></i> Git</span>
+            <span class="tech-tag"><i class="fas fa-database"></i> MongoDB</span>
+            <span class="tech-tag"><i class="fab fa-figma"></i> Figma</span>
+            <span class="tech-tag"><i class="fas fa-fire"></i> Firebase</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== PURCHASE CANVA PRO TIP ===== -->
+    <section class="page" id="page-pro">
+      <div class="ai-page">
+        <div class="pro-hero-banner">
+          <div class="pro-badge"><i class="fas fa-crown"></i></div>
+          <h1 class="pro-title">Unlock <span class="gradient-text-gold">Canva Pro</span></h1>
+          <p class="pro-subtitle">Get access to 100M+ premium templates, images, videos, and AI-powered design tools</p>
+          <div class="pro-price">
+            <span class="pro-price-amount">₹500</span>
+            <span class="pro-price-period">/month or ₹4,000/year</span>
+          </div>
+        </div>
+
+        <div class="pro-tip-banner">
+          <div class="pro-tip-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="pro-tip-content">
+            <h3>💡 Pro Tip: How to Get Canva Pro</h3>
+            <p>Purchase directly from <strong>canva.com/pricing</strong> or use authorized resellers. Students can get Canva for Education (free Pro features!) through their school email. Teams get even better pricing with Canva for Teams plans.</p>
+          </div>
+        </div>
+
+        <div class="pro-features-grid">
+          <div class="pro-feature-card">
+            <div class="pro-feature-icon" style="background:rgba(124,58,237,.12);color:var(--purple)"><i class="fas fa-wand-magic-sparkles"></i></div>
+            <h3>Magic Studio AI</h3>
+            <p>AI-powered tools: Magic Write, Magic Edit, Magic Eraser, Text to Image, and more — all included with Pro.</p>
+          </div>
+          <div class="pro-feature-card">
+            <div class="pro-feature-icon" style="background:rgba(236,72,153,.12);color:var(--pink)"><i class="fas fa-images"></i></div>
+            <h3>100M+ Assets</h3>
+            <p>Access premium photos, videos, audio, graphics, and fonts. Never run out of creative resources.</p>
+          </div>
+          <div class="pro-feature-card">
+            <div class="pro-feature-icon" style="background:rgba(6,182,212,.12);color:var(--cyan)"><i class="fas fa-palette"></i></div>
+            <h3>Brand Kit</h3>
+            <p>Save brand colors, logos, and fonts. Apply them instantly across all your designs for consistent branding.</p>
+          </div>
+          <div class="pro-feature-card">
+            <div class="pro-feature-icon" style="background:rgba(16,185,129,.12);color:var(--green)"><i class="fas fa-eraser"></i></div>
+            <h3>Background Remover</h3>
+            <p>One-click background removal powered by AI. Perfect for product photos, portraits, and social media.</p>
+          </div>
+          <div class="pro-feature-card">
+            <div class="pro-feature-icon" style="background:rgba(245,158,11,.12);color:var(--amber)"><i class="fas fa-calendar-check"></i></div>
+            <h3>Content Planner</h3>
+            <p>Schedule posts directly to social media. Plan your content calendar and auto-publish designs.</p>
+          </div>
+          <div class="pro-feature-card">
+            <div class="pro-feature-icon" style="background:rgba(239,68,68,.12);color:var(--red)"><i class="fas fa-cloud"></i></div>
+            <h3>1TB Cloud Storage</h3>
+            <p>Store all your designs, assets, and brand files in the cloud. Access them anywhere, anytime.</p>
+          </div>
+        </div>
+
+        <div class="pro-comparison">
+          <h2>Free vs Pro Comparison</h2>
+          <div class="comparison-table">
+            <div class="comparison-row header">
+              <div class="comparison-feature">Feature</div>
+              <div class="comparison-free">Free</div>
+              <div class="comparison-pro">Pro <i class="fas fa-crown"></i></div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">Templates</div>
+              <div class="comparison-free">250K+</div>
+              <div class="comparison-pro">610K+ Premium</div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">Stock Photos</div>
+              <div class="comparison-free">Limited</div>
+              <div class="comparison-pro">100M+ Premium</div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">Background Remover</div>
+              <div class="comparison-free"><i class="fas fa-times" style="color:var(--red)"></i></div>
+              <div class="comparison-pro"><i class="fas fa-check" style="color:var(--green)"></i></div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">Magic Resize</div>
+              <div class="comparison-free"><i class="fas fa-times" style="color:var(--red)"></i></div>
+              <div class="comparison-pro"><i class="fas fa-check" style="color:var(--green)"></i></div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">Brand Kit</div>
+              <div class="comparison-free"><i class="fas fa-times" style="color:var(--red)"></i></div>
+              <div class="comparison-pro"><i class="fas fa-check" style="color:var(--green)"></i></div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">Cloud Storage</div>
+              <div class="comparison-free">5 GB</div>
+              <div class="comparison-pro">1 TB</div>
+            </div>
+            <div class="comparison-row">
+              <div class="comparison-feature">AI Tools</div>
+              <div class="comparison-free">Basic</div>
+              <div class="comparison-pro">Full Access</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pro-cta">
+          <a href="https://www.canva.com/pricing" target="_blank" class="pro-cta-btn">
+            <i class="fas fa-crown"></i> Get Canva Pro Now
+          </a>
+          <p class="pro-cta-note">30-day free trial available • Cancel anytime</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- Fabric.js for Canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+<script>
+// Color change for canvas objects
+function changeColor(color) {
+  if (!fabricCanvas) return;
+  const obj = fabricCanvas.getActiveObject();
+  if (obj) { obj.set('fill', color); fabricCanvas.renderAll(); }
+}
+</script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,197 @@
+/* ===== LAYOUT ===== */
+.app-layout {
+    display: flex;
+    height: 100vh
+}
+
+.sidebar {
+    width: 72px;
+    background: var(--bg-panel);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px 0;
+    gap: 4px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 100;
+    transition: width .3s
+}
+
+.sidebar-logo {
+    width: 42px;
+    height: 42px;
+    background: var(--grad-1);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Outfit';
+    font-weight: 900;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-bottom: 20px;
+    cursor: pointer
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+    width: 100%
+}
+
+.nav-btn {
+    width: 56px;
+    height: 52px;
+    border: none;
+    background: transparent;
+    color: var(--text-3);
+    border-radius: var(--radius-sm);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    cursor: pointer;
+    transition: all .2s;
+    font-size: .65rem;
+    font-weight: 500;
+    margin: 0 auto
+}
+
+.nav-btn i {
+    font-size: 1.15rem;
+    transition: all .2s
+}
+
+.nav-btn:hover {
+    background: var(--bg-hover);
+    color: var(--text)
+}
+
+.nav-btn.active {
+    background: rgba(124, 58, 237, .15);
+    color: var(--purple)
+}
+
+.nav-btn.active i {
+    color: var(--purple)
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    width: 100%
+}
+
+/* ===== TOP BAR ===== */
+.topbar {
+    height: 56px;
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    position: fixed;
+    top: 0;
+    left: 72px;
+    right: 0;
+    z-index: 90
+}
+
+.topbar-title {
+    font-family: 'Outfit';
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text)
+}
+
+.topbar-actions {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.btn-topbar {
+    height: 36px;
+    padding: 0 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    color: var(--text);
+    font-size: .85rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .2s
+}
+
+.btn-topbar:hover {
+    border-color: var(--purple);
+    background: var(--bg-hover)
+}
+
+.btn-topbar.primary {
+    background: var(--grad-1);
+    border: none;
+    color: #fff
+}
+
+.btn-topbar.primary:hover {
+    box-shadow: 0 4px 20px rgba(124, 58, 237, .4);
+    transform: translateY(-1px)
+}
+
+.avatar-sm {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--grad-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .8rem;
+    cursor: pointer;
+    border: 2px solid var(--border)
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-content {
+    margin-left: 72px;
+    margin-top: 56px;
+    min-height: calc(100vh - 56px);
+    position: relative
+}
+
+.page {
+    display: none;
+    animation: fadeIn .4s ease
+}
+
+.page.active {
+    display: block
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px)
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
